@@ -2,7 +2,7 @@
 
 十个 Typora 主题，配色和排版借鉴 Claude、Codex、Kimi、Gemini 和 Apple，各有浅色、深色两版；另带一个可以随手调版式的悬浮面板（仅 Mac）。
 
-非官方作品，与上述公司没有关系。
+非官方作品，与上述公司没有关系。 [English](#english)
 
 **Claude**
 
@@ -26,17 +26,24 @@
 
 ## 安装主题
 
-需要 Python 3。Mac 上没有的话，第一次运行 `python3` 时系统会提示安装。
+1. 点页面上方绿色的 **Code → Download ZIP**，下载后双击解压。
+2. 打开“终端”，输入 `cd` 和一个空格，把解压出来的文件夹拖进终端窗口，按回车。
+3. 粘贴这一行，按回车：
 
-```bash
-git clone https://github.com/Summerwoodaaa/typora-ai-themes.git
-cd typora-ai-themes
-python3 install.py
-```
+   ```bash
+   python3 install.py
+   ```
 
-装完重新打开 Typora，在“主题”菜单里选。
+4. 看到“装好了”之后，按 ⌘Q 退出 Typora 再打开，在“主题”菜单里选。名字带 Dark 的是深色版。
 
-- 没有 git：点页面上的 **Code → Download ZIP**，解压后在那个文件夹里运行最后一行。
+可能遇到的弹窗：
+
+- 提示安装“命令行开发者工具”：点安装（Python 在里面），装完再做一次第 3 步。
+- 询问是否允许终端访问“下载”文件夹：点允许。
+
+其他说明：
+
+- 会用 git 的话，第 1 步可以换成 `git clone https://github.com/Summerwoodaaa/typora-ai-themes.git`。
 - 原来就有同名主题（比如 `claude.css`）：脚本会先把它挪到主题文件夹里的 `typora-ai-themes-backup/`，不会直接覆盖。
 - 中文字体共 77 MB，安装时下载。不想下载就加 `--skip-cjk-fonts`，中文改用系统字体。
 - 这套主题是在 Mac 版 Typora 1.14.18 上做的。脚本也支持 Windows 和 Linux，但没有在这两个系统的 Typora 里试过。
@@ -91,9 +98,16 @@ python3 install.py --remove-panel   # 拿掉
 
 Ten unofficial Typora themes inspired by Claude, Codex, Kimi, Gemini and Apple, each in light and dark, plus an optional floating panel (macOS only) for page width, font size, fonts, line height and brightness.
 
-```bash
-python3 install.py            # install the themes
-python3 install.py --panel    # themes plus the panel; this modifies Typora.app and re-signs it locally
-```
+1. Click **Code → Download ZIP** at the top of this page and unzip the file.
+2. Open Terminal, type `cd` and a space, drag the unzipped folder into the window and press Return.
+3. Run `python3 install.py`. If macOS offers to install the command line developer tools, accept (they include Python), then run the line again.
+4. Quit and reopen Typora, then pick a theme from the **Themes** menu.
+
+Good to know:
+
+- An existing theme with the same file name is moved to `typora-ai-themes-backup/` in the theme folder, not overwritten.
+- The script downloads open-source Chinese fonts (77 MB). `python3 install.py --skip-cjk-fonts` skips them.
+- `python3 install.py --panel` also installs the panel. This modifies Typora.app and re-signs it on your Mac, after backing up the original. `--remove-panel` restores it.
+- Made and tested on macOS with Typora 1.14.18. The script supports Windows and Linux, but the themes have not been tested there.
 
 The themes are built on [blaxisomu/typora_claude](https://github.com/blaxisomu/typora_claude) V19.6. That project has no license, so its code is not included here: the installer downloads it from the original repository and assembles the themes on your computer. Please don't redistribute the assembled CSS files.
