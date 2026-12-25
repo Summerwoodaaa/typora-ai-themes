@@ -1,0 +1,87 @@
+# typora-ai-themes
+
+十个 Typora 主题，配色和排版借鉴 Claude、Codex、Kimi、Gemini 和 Apple，各有浅色、深色两版；另带一个可以随手调版式的悬浮面板（仅 Mac）。
+
+非官方作品，与上述公司没有关系。
+
+| | 浅色 | 深色 |
+| --- | --- | --- |
+| Claude | ![Claude 浅色](docs/claude.jpg) | ![Claude 深色](docs/claude-dark.jpg) |
+| Codex | ![Codex 浅色](docs/codex.jpg) | ![Codex 深色](docs/codex-dark.jpg) |
+| Kimi | ![Kimi 浅色](docs/kimi.jpg) | ![Kimi 深色](docs/kimi-dark.jpg) |
+| Gemini | ![Gemini 浅色](docs/gemini.jpg) | ![Gemini 深色](docs/gemini-dark.jpg) |
+| Apple | ![Apple 浅色](docs/apple.jpg) | ![Apple 深色](docs/apple-dark.jpg) |
+
+## 安装主题
+
+需要 Python 3。Mac 上没有的话，第一次运行 `python3` 时系统会提示安装。
+
+```bash
+git clone https://github.com/Summerwoodaaa/typora-ai-themes.git
+cd typora-ai-themes
+python3 install.py
+```
+
+装完重新打开 Typora，在“主题”菜单里选。
+
+- 没有 git：点页面上的 **Code → Download ZIP**，解压后在那个文件夹里运行最后一行。
+- 原来就有同名主题（比如 `claude.css`）：脚本会先把它挪到主题文件夹里的 `typora-ai-themes-backup/`，不会直接覆盖。
+- 中文字体共 77 MB，安装时下载。不想下载就加 `--skip-cjk-fonts`，中文改用系统字体。
+- 这套主题是在 Mac 版 Typora 1.14.18 上做的。脚本也支持 Windows 和 Linux，但没有在这两个系统的 Typora 里试过。
+- 卸载：从 Typora 的主题文件夹里删掉对应的 `.css`。
+
+## 悬浮面板（可选，仅 Mac）
+
+<img src="docs/panel-basic.jpg" width="300" alt="悬浮面板的基础设置"> <img src="docs/panel-more.jpg" width="300" alt="展开更多功能后的悬浮面板">
+
+点窗口右下角的小按钮打开。它可以：
+
+- 切换五套主题和深浅色，页面平滑过渡
+- 调页面宽度和字号；浅色页面太刺眼时调低亮度
+- 换中英文字体搭配和行距
+- 一键复制或折叠代码块，一键复制公式的 TeX，双击图片放大
+- 给标题自动编号，在页面顶部显示阅读进度
+- 把当前设置存成默认
+
+```bash
+python3 install.py --panel          # 安装
+python3 install.py --remove-panel   # 拿掉
+```
+
+**安装面板会改动 Typora.app**：在它的 `index.html` 里加一小段加载代码，再在本机重新签名。官方原版会先备份到主题文件夹的 `old-themes/claude-backup/`，拿掉面板时用它还原。Typora 更新后面板会消失，再装一次就好。
+
+介意改动应用的话，只装主题就行，主题不依赖面板。
+
+## 主题的底子
+
+这十个主题是在 [blaxisomu/typora_claude](https://github.com/blaxisomu/typora_claude) V19.6 上做的，感谢原作者。他的仓库没有写许可，所以这里不包含他的代码：
+
+- `src/themes/`：每个主题自己的样式
+- `src/base/`：对底子的改动，只写明从第几行起、去掉几行、换成什么
+- `install.py`：从原作者的仓库下载 V19.6，核对校验值，再在你的电脑上拼成完整的主题
+
+拼好的 CSS 里有原作者的代码，自己用就好，请不要再公开发布。
+
+## 字体
+
+| 字体 | 来源 |
+| --- | --- |
+| Inter、Google Sans Flex、Google Sans Code、Geist Mono、Source Serif 4 | 在 `fonts/` 里，SIL OFL 许可 |
+| Noto Serif SC、Noto Sans SC、Source Han Sans SC（思源宋体、思源黑体） | 安装时下载，SIL OFL 许可 |
+| SF Pro、SF Mono、苹方 | macOS 自带 |
+| Anthropic Serif、Sans、Mono | 没有开放许可，不包含。自动换成 Source Serif 4、Inter、Geist Mono，上面的截图就是这样拍的 |
+
+## 许可
+
+`src/`、`panel/` 和 `install.py` 采用 [MIT 许可](LICENSE)。`fonts/` 里的字体各按自己的 OFL 许可，原文在 `fonts/licenses/`。各家公司的名称和图标归它们自己所有。
+
+## English
+
+Ten unofficial Typora themes inspired by Claude, Codex, Kimi, Gemini and Apple, each in light and dark, plus an optional floating panel (macOS only) for page width, font size, fonts, line height and brightness.
+
+```bash
+python3 install.py            # install the themes
+python3 install.py --panel    # themes plus the panel; this modifies Typora.app and re-signs it locally
+```
+
+The themes are built on [blaxisomu/typora_claude](https://github.com/blaxisomu/typora_claude) V19.6. That project has no license, so its code is not included here: the installer downloads it from the original repository and assembles the themes on your computer. Please don't redistribute the assembled CSS files.

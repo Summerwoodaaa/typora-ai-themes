@@ -1,0 +1,1684 @@
+/* ==========================================================================
+   CLAUDE · 浅色 — 暖米书卷
+   这一层覆盖上面的通用底座。调颜色、圆角、字号只需改下面的变量，组件规则都引用它们。
+   ========================================================================== */
+
+:root {
+    /* 外框与纸面 */
+    --frame: #efe8d9;
+    --frame-light: radial-gradient(62% 66% at 0% 0%, rgba(217, 119, 87, 0.16) 0%, rgba(217, 119, 87, 0.138) 18%, rgba(217, 119, 87, 0.09) 36%, rgba(217, 119, 87, 0.043) 54%, rgba(217, 119, 87, 0.014) 72%, rgba(217, 119, 87, 0.003) 88%, rgba(217, 119, 87, 0) 100%),
+        radial-gradient(64% 70% at 100% 100%, rgba(214, 158, 78, 0.27) 0%, rgba(214, 158, 78, 0.232) 18%, rgba(214, 158, 78, 0.151) 36%, rgba(214, 158, 78, 0.073) 54%, rgba(214, 158, 78, 0.024) 72%, rgba(214, 158, 78, 0.005) 88%, rgba(214, 158, 78, 0) 100%);
+    --sheet: rgba(254, 252, 247, 0.86);
+    --sheet-solid: #fcf9f2;
+    --sheet-line: rgba(255, 254, 250, 0.9);
+    --sheet-shadow: 0 0 0 0.5px rgba(84, 66, 36, 0.12), 0 24px 48px -32px rgba(84, 62, 30, 0.28), 0 2px 6px -2px rgba(84, 62, 30, 0.05);
+    --sheet-radius: 16px;
+
+    /* 文字：标题 / 正文 / 次要 / 最弱 */
+    --ink-strong: #1a1814;
+    --ink: #2e2b25;
+    --ink-2: #635d50;
+    --ink-3: #867f6e;
+
+    /* 线条与淡底 */
+    --line: rgba(92, 74, 42, 0.14);
+    --line-strong: rgba(92, 74, 42, 0.28);
+    --tint: rgba(140, 108, 52, 0.07);
+    --tint-2: rgba(140, 108, 52, 0.12);
+
+    /* 品牌色：图形用 accent，文字用 accent-ink */
+    --accent: #d97757;
+    --accent-ink: #b04c2b;
+    --accent-soft: rgba(217, 119, 87, 0.15);
+    --sel: rgba(217, 119, 87, 0.24);
+    --link: var(--ink-strong);
+    --link-line: rgba(217, 119, 87, 0.75);
+
+    /* 正文组件 */
+    --mark: linear-gradient(transparent 56%, rgba(236, 178, 92, 0.5) 56% 94%, transparent 94%);
+    --mark-ink: inherit;
+    --mark-radius: 0;
+    --quote-bar: #d97757;
+    --marker: #c08a72;
+    --icode-bg: rgba(200, 112, 58, 0.11);
+    --icode-ink: #97401f;
+    --code-bg: #fefdfa;
+    --code-canvas: var(--code-bg);
+    --code-line: rgba(41, 37, 28, 0.17);
+    --block-radius: 10px;
+    --cell-y: 0.36rem;
+    --cell-l: 0.5rem;
+    --cell-r: 1.1rem;
+    --kbd-bg: #fffdf8;
+    --box-line: #bcb29d;
+    --box-on: #d97757;
+    --box-radius: 4px;
+    --box-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.4 6.4 4.9 8.8 9.6 3.5'/%3E%3C/svg%3E");
+    --alert-fill: 9%;
+    --alert-edge: 20%;
+
+    /* 提示框 */
+    --hue-note: #2f6da6;
+    --hue-tip: #476f25;
+    --hue-important: #8650a6;
+    --hue-warning: #8f5806;
+    --hue-caution: #b43b1e;
+
+    /* 代码高亮 */
+    --syn-comment: #6e7687;
+    --syn-keyword: #8100c2;
+    --syn-type: #b24a00;
+    --syn-string: #008000;
+    --syn-number: #007f80;
+    --syn-def: #0051c2;
+    --syn-prop: #b80a18;
+    --syn-self: #b84f05;
+
+    /* 侧边栏与浮层 */
+    --side-bg: transparent;
+    --side-line: transparent;
+    --side-shadow: none;
+    --side-radius: 0;
+    --side-gap: 0px;
+    --side-active: rgba(255, 253, 247, 0.78);
+    --side-active-shadow: 0 0 0 0.5px rgba(84, 66, 36, 0.12), 0 1px 3px rgba(84, 62, 30, 0.07);
+    --side-active-ink: var(--ink-strong);
+    --side-tree: #cabfab;
+    --row-radius: 8px;
+    --pop: rgba(253, 250, 243, 0.93);
+    --pop-line: rgba(92, 74, 42, 0.16);
+    --pop-shadow: 0 18px 44px -16px rgba(70, 52, 24, 0.32), 0 2px 8px rgba(70, 52, 24, 0.07);
+
+    /* 字体与字阶 */
+    --font-serif: "Anthropic Serif Web Text", "Noto Serif SC Text", "Noto Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+    --font-sans: "Anthropic Sans Web Text", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+    --font-mono: "Anthropic Mono Variable", "Source Han Sans SC", ui-monospace, monospace;
+    --font-head: var(--font-serif);
+    --font-weight: 400;
+    --font-strong: 700;
+    --label-weight: 500;
+    --h1-size: 2.05rem;
+    --h1-weight: 500;
+    --h2-weight: 500;
+    --h3-weight: 500;
+    --head-track: -0.004em;
+    --write-max-width: 752px;
+
+    /* 对接底座、Typora 和悬浮控制器沿用的旧变量名 */
+    --LOGO-color: var(--accent);
+    --dark-LOGO-color: var(--accent-ink);
+    --dark-strong-color: var(--ink-strong);
+    --swatch-clay: var(--accent);
+    --focus-ring-color: var(--accent);
+    --primary-color: var(--accent);
+    --bg-color: var(--sheet-solid);
+    --font-color: var(--ink);
+    --text-color: var(--ink);
+    --sidebar-font-color: var(--ink-2);
+    --hover-color: var(--tint-2);
+    --button-bg-color: var(--tint-2);
+    --border-color: var(--line-strong);
+    --border-color-15: var(--line);
+    --border-color-25: var(--line);
+    --border-clolor-25: var(--line);
+    --border-color-30: var(--line-strong);
+    --window-border: 1px solid var(--line);
+    --table-border-color: var(--line);
+    --side-bar-bg-color: transparent;
+    --sidebar-gradient-to: transparent;
+    --sidebar-gradient-from: transparent;
+    --box-shadow-userinput: var(--side-shadow);
+    --box-shadow-userinput-hover: var(--side-shadow);
+    --box-shadow-userinput-focus: var(--side-shadow);
+    --control-text-color: var(--ink-2);
+    --control-text-hover-color: var(--ink-strong);
+    --active-file-bg-color: var(--side-active);
+    --active-file-text-color: var(--side-active-ink);
+    --active-file-border-color: transparent;
+    --item-hover-bg-color: var(--tint-2);
+    --item-hover-text-color: var(--ink-strong);
+    --outline-hover-text-color: var(--ink-strong);
+    --file-search-list-font-color: var(--ink-2);
+    --file-search-list-bg-color: transparent;
+    --file-search-list-focus-bg-color: var(--side-active);
+    --search-select-bg-color: var(--accent-ink);
+    --search-select-text-color: var(--sheet-solid);
+    --select-text-bg-color: var(--sel);
+    --theme-selection-background: var(--sel);
+    --scrollbar-color: var(--line-strong);
+    --scrollbar-hover-color: var(--ink-3);
+    --pre-bg-color: var(--code-bg);
+    --pre-border-color: var(--code-line);
+    --pre-inputfont-color: var(--ink-3);
+    --pre-inputfont-weight: 500;
+    --sidebar-font-weight: 400;
+    --code-bg-color: var(--icode-bg);
+    --code-font-color: var(--icode-ink);
+    --code-border: transparent;
+    --hr-color: var(--line-strong);
+    --table-th-border: var(--line-strong);
+    --table-td-border: var(--line);
+    --quote-font-color: var(--ink-2);
+    --quote-boder: var(--accent);
+    --md-char-color: var(--ink-3);
+    --meta-content-color: var(--accent-ink);
+    --rawblock-edit-panel-bd: var(--tint);
+    --blur-text-color: var(--ink-3);
+}
+
+/* ---------- 画布：外框 + 纸面 ---------- */
+
+@media screen {
+    /* Typora 里 body 的高度是 0，画在 body 上的渐变看不见；环境光要画在 html 上，并按窗口铺满 */
+    html {
+        background-color: var(--frame);
+        background-image: var(--frame-light);
+        background-attachment: fixed;
+    }
+
+    body {
+        background: var(--frame);
+    }
+
+    content,
+    titlebar {
+        background: transparent !important;
+    }
+
+    /* 宽度给两侧各留 12px，窗口变窄时纸面也不会贴边或超出窗口；最大宽度仍由主题和悬浮控制器决定 */
+    #write {
+        width: calc(100% - 24px);
+        margin: 12px auto 44px auto;
+        padding: 3.4rem 3.5rem 5rem 3.5rem;
+        background: var(--sheet);
+        border: 1px solid var(--sheet-line);
+        border-radius: var(--sheet-radius);
+        box-shadow: var(--sheet-shadow);
+    }
+
+    /* 短文档刚好占满一屏，不多出一截空滚动 */
+    #write,
+    .mac-seamless-mode #write {
+        min-height: calc(100vh - var(--title-bar-height, 28px) - 56px);
+    }
+}
+
+@media screen and (max-width: 900px) {
+    #write {
+        margin: 12px auto 28px auto;
+        padding: 2.2rem 1.4rem 3.5rem 1.4rem;
+    }
+}
+
+::selection {
+    background: var(--sel);
+    color: inherit;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 99px;
+}
+
+
+/* ---------- 正文排版 ---------- */
+
+#write {
+    color: var(--ink);
+    line-height: 1.68;
+    text-autospace: normal;
+    caret-color: var(--accent);
+}
+
+#write p {
+    margin: 0 0 1em 0;
+}
+
+#write :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-head);
+    color: var(--ink-strong);
+}
+
+#write h1 {
+    font-size: var(--h1-size);
+    font-weight: var(--h1-weight);
+    line-height: 1.28;
+    letter-spacing: var(--head-track);
+    margin: 2.6rem 0 1.1rem 0;
+}
+
+#write h2 {
+    font-size: 1.5rem;
+    font-weight: var(--h2-weight);
+    line-height: 1.36;
+    letter-spacing: var(--head-track);
+    margin: 2.7rem 0 0.8rem 0;
+}
+
+#write h3 {
+    font-size: 1.2rem;
+    font-weight: var(--h3-weight);
+    line-height: 1.45;
+    margin: 2.1rem 0 0.6rem 0;
+}
+
+#write h4 {
+    font-size: 1.05rem;
+    font-weight: var(--h3-weight);
+    line-height: 1.5;
+    margin: 1.75rem 0 0.5rem 0;
+}
+
+#write h5,
+#write h6 {
+    font-size: 0.94rem;
+    font-weight: var(--h3-weight);
+    color: var(--ink-2);
+    margin: 1.5rem 0 0.4rem 0;
+}
+
+#write h6 {
+    color: var(--ink-3);
+}
+
+#write > :is(h1, h2, h3, h4, h5, h6):first-child,
+#write > .md-meta-block + :is(h1, h2, h3) {
+    margin-top: 0;
+}
+
+#write :is(h1, h2) + :is(h2, h3) {
+    margin-top: 1.2rem;
+}
+
+#write .md-table-fig.table-figure + :is(h1, h2) {
+    margin-top: 2.7rem !important;
+}
+
+#write .md-table-fig.table-figure + :is(h3, h4) {
+    margin-top: 2.1rem !important;
+}
+
+#write strong {
+    font-weight: var(--font-strong) !important;
+    color: var(--ink-strong);
+}
+
+#write :is(h1, h2, h3, h4, h5, h6) strong {
+    font-weight: inherit !important;
+    color: inherit;
+}
+
+#write del {
+    color: var(--ink-3);
+}
+
+a,
+#write a {
+    color: var(--link);
+    text-decoration-color: var(--link-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.24em;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+a:hover,
+a:active,
+#write a:hover {
+    color: var(--accent-ink);
+    text-decoration-color: currentColor;
+}
+
+span[md-inline="highlight"] mark,
+.md-pair-s mark,
+#write mark {
+    padding: 0.1em 0.2em;
+    color: var(--mark-ink) !important;
+    background: var(--mark) !important;
+    border-radius: var(--mark-radius);
+    text-decoration: none !important;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+span[md-inline="underline"] u {
+    text-decoration: underline solid var(--accent) !important;
+    text-decoration-thickness: 1.5px !important;
+    text-underline-offset: 0.24em;
+}
+
+
+/* ---------- 列表与任务 ---------- */
+
+#write :is(ul, ol),
+.write :is(ul, ol) {
+    line-height: inherit;
+}
+
+#write > :is(ul, ol),
+.write > :is(ul, ol) {
+    padding-left: 1.75rem;
+    margin-bottom: 1em;
+}
+
+#write li,
+.write li {
+    padding-left: 0.3rem;
+    margin: 0.32rem 0;
+}
+
+#write li::marker {
+    color: var(--marker);
+    font-variant-numeric: tabular-nums;
+}
+
+#write li.md-task-list-item > input[type="checkbox"] {
+    width: 1rem !important;
+    height: 1rem !important;
+    top: calc((1lh - 1rem) / 2);
+    left: 0.3rem;
+    margin: 0 0 0 -1.5rem !important;
+    line-height: inherit !important;
+    border: 1.5px solid var(--box-line) !important;
+    border-radius: var(--box-radius) !important;
+    background: transparent !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#write li.md-task-list-item > input[type="checkbox"]:hover {
+    border-color: var(--accent) !important;
+}
+
+#write li.md-task-list-item > input[type="checkbox"]:checked {
+    border-color: var(--box-on) !important;
+    background: var(--box-on) var(--box-tick) center / 0.72rem no-repeat !important;
+}
+
+#write li.md-task-list-item > input[type="checkbox"]:checked::after {
+    display: none;
+}
+
+#write li.task-list-done > p {
+    color: var(--ink-3);
+}
+
+
+/* ---------- 引用 ---------- */
+
+#write blockquote {
+    position: relative;
+    margin: 1.3rem 0.5rem;
+    padding: 0.1rem 0 0.1rem 1.25rem;
+    color: var(--ink-2);
+    background: none;
+    border: 0;
+}
+
+#write blockquote::before {
+    content: "";
+    position: absolute;
+    top: 0.2em;
+    bottom: 0.2em;
+    left: 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--quote-bar);
+}
+
+#write blockquote > p {
+    padding: 0;
+    margin: 0 0 0.55em 0;
+}
+
+/* 嵌套引用收紧上下间距，读起来仍是同一段 */
+#write blockquote blockquote {
+    margin: 0.5rem 0 0.8rem 0;
+}
+
+#write blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+/* 正文各种块都比纸面内缩 0.5rem；放进引用、提示框、列表后外层已经缩进过，这里归零，左边才对得齐 */
+#write :is(li, blockquote, .md-alert) :is(.md-alert, blockquote) {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+#write :is(li, blockquote, .md-alert) .table-figure.table-figure {
+    padding: 0;
+}
+
+#write :is(blockquote, .md-alert) > :is(h1, h2, h3, h4, h5, h6) {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+#write :is(blockquote, .md-alert) > :is(h1, h2, h3, h4, h5, h6):first-child {
+    margin-top: 0;
+}
+
+
+/* ---------- 提示框：这里是共用的淡底写法，各品牌在后面再改成自己的样子 ---------- */
+
+#write .md-alert {
+    margin: 1.1rem 0.5rem;
+    padding: 0.8rem 1.15rem 0.9rem 1.15rem;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--alert-accent) var(--alert-fill), transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--alert-accent) var(--alert-edge), transparent);
+    border-radius: var(--block-radius);
+    box-shadow: none;
+}
+
+#write .md-alert-note { --alert-accent: var(--hue-note); }
+#write .md-alert-tip { --alert-accent: var(--hue-tip); }
+#write .md-alert-important { --alert-accent: var(--hue-important); }
+#write .md-alert-warning { --alert-accent: var(--hue-warning); }
+#write .md-alert-caution { --alert-accent: var(--hue-caution); }
+
+#write .md-alert p {
+    margin: 0.45rem 0 0 0;
+    line-height: inherit;
+}
+
+#write .md-alert > p:first-child {
+    margin: 0;
+}
+
+#write .md-alert-text {
+    margin: 0 0 0.2rem 0;
+    font-size: 0.86rem;
+    font-weight: var(--label-weight);
+    line-height: 1.5rem;
+}
+
+#write .md-alert-text-container {
+    display: inline-flex;
+    align-items: center;
+}
+
+#write .md-alert-text svg {
+    flex: none;
+    top: 0;
+    transform: none;
+}
+
+/* 标签自己占一行。Typora 在它后面还留了一个换行（导出时是 <br>），不去掉就会多出一行空白 */
+#write .md-alert-text + .md-softbreak {
+    white-space: normal;
+}
+
+#write .md-alert-text + br {
+    display: none;
+}
+
+/* 标签单独成段时，和同段的写法保持一样的间距 */
+#write .md-alert > p:first-child:not(:has(> .md-alert-text + *)) + p {
+    margin-top: 0;
+}
+
+#write .md-alert > :is(p, ul, ol, blockquote, .table-figure):last-child {
+    margin-bottom: 0;
+}
+
+#write .md-alert > .md-fences:last-child {
+    margin-bottom: 0.15rem !important;
+}
+
+#write .md-alert code {
+    color: var(--ink-strong);
+    background: color-mix(in srgb, var(--alert-accent) 13%, transparent);
+}
+
+
+/* ---------- 表格：这里只有共用的部分，线条和底色由各品牌自己画 ---------- */
+
+/* 导出的文件里，外层没有 .md-table-fig 这个类名，两种写法都要认 */
+#write .md-table-fig.table-figure,
+.write .md-table-fig.table-figure,
+#write .table-figure,
+.write .table-figure {
+    margin-top: 1.2rem;
+    margin-bottom: 1.6rem;
+    padding: 0 0.5rem;
+}
+
+/* 折叠边框会把半透明的线重复涂两遍、深浅不一；分离边框下每条线只画一次 */
+#write table,
+.write table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+#write :is(th, td),
+.write :is(th, td) {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    padding: var(--cell-top, var(--cell-y)) var(--cell-r) var(--cell-bottom, var(--cell-y)) var(--cell-l) !important;
+    vertical-align: top;
+    border: 0 !important; /* 底层的打印规则会自己画线，这里先全部清掉 */
+    font-variant-numeric: tabular-nums;
+}
+
+#write th {
+    font-size: 0.84rem;
+    font-weight: var(--label-weight) !important;
+    color: var(--ink-2);
+}
+
+#write :is(thead, tbody, tr) {
+    background: none;
+    border: 0 !important;
+}
+
+/* 中文可以在任意两个字之间换行，窄列会被长文字的列挤成一字一行。
+   五列以内：表头不拆字，每列至少四个字宽；六到十列：每列至少两个字宽 */
+#write tr:not(:has(> :nth-child(6))) > th {
+    word-break: keep-all;
+}
+
+/* 只管屏幕：打印时表格一旦超宽，整页都会跟着缩小 */
+@media screen {
+    #write tr:not(:has(> :nth-child(11))) > td {
+        min-width: calc(1.9rem + var(--cell-l) + var(--cell-r));
+    }
+}
+
+#write tr:not(:has(> :nth-child(6))) > td {
+    min-width: calc(3.8rem + var(--cell-l) + var(--cell-r));
+}
+
+
+/* “调整表格大小”面板里的小网格也是一张 table，还原成紧凑的小方格，不套用正文表格的样式 */
+#write .md-table-resize-popover .md-grid-board {
+    position: static;
+    isolation: auto;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    border-radius: 0;
+}
+
+#write .md-table-resize-popover .md-grid-board tr {
+    position: static;
+}
+
+#write .md-table-resize-popover .md-grid-board td {
+    min-width: 0;
+    padding: 1.5px !important;
+    background: none;
+    border: 0 !important;
+    border-radius: 0;
+}
+
+#write .md-table-resize-popover .md-grid-board td::before {
+    content: none;
+}
+
+/* 编辑表格时的工具栏放在上一段文字和表格之间，不压住表格的顶线 */
+.ty-table-edit.md-table-edit.md-tooltip-remove {
+    margin-top: -23px !important;
+}
+
+
+/* ---------- 代码 ---------- */
+
+#write code,
+#write tt {
+    font-size: 0.875em;
+    padding: 0.16em 0.42em;
+    color: var(--icode-ink);
+    background: var(--icode-bg);
+    border: 0;
+    border-radius: 5px;
+    box-shadow: none;
+}
+
+#write .md-fences {
+    margin: 1.2rem 0.5rem !important;
+    padding-top: 2.7rem;
+    padding-bottom: 1rem;
+    background: var(--code-bg);
+    border: 1px solid var(--code-line);
+    border-radius: var(--block-radius);
+    box-shadow: none;
+}
+
+#write :is(li, blockquote, .md-alert, td) .md-fences {
+    margin: 0.7rem 0 !important;
+}
+
+#write .md-fences.md-fences-with-lineno {
+    padding-left: 0.45rem;
+}
+
+/* CodeMirror 默认继承外层背景，半透明或渐变底会被重复叠好几遍，这里只留最外面一层 */
+#write .md-fences :is(.CodeMirror, .CodeMirror-scroll, .CodeMirror-gutter, .CodeMirror-activeline-background) {
+    background: transparent !important;
+}
+
+/* 行号列要不透明：代码横向滚动时从它下面经过，才不会和数字叠在一起 */
+#write .md-fences.md-fences .CodeMirror-gutters.CodeMirror-gutters {
+    padding-left: 5px;
+    padding-right: 15px;
+    background: var(--code-canvas) !important;
+}
+
+/* 一位数和两位数的行号占一样宽，不同代码块的代码左边对齐，两位数的左边正好对着语言名 */
+#write .md-fences .CodeMirror-linenumbers {
+    min-width: 1.0625rem;
+}
+
+/* 行号自己不留内边距，左右间距都放在行号列上：编辑器算宽度时会把内边距多加一遍，留了就会偏。
+   按内容宽度算，三位数不会挤出去；字体晚一步加载时也不折行 */
+#write .md-fences .CodeMirror-linenumber {
+    box-sizing: content-box;
+    padding: 0;
+    white-space: nowrap;
+    word-break: normal;
+}
+
+/* 还没滚动到的代码块先是纯文本，字号、行高、左边距和正式的一致，出现时不会跳动 */
+#write .md-fences.mock-cm {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    line-height: 1.7;
+}
+
+#write .md-fences.mock-cm.md-fences-with-lineno {
+    padding-left: calc(0.45rem + 39px);
+}
+
+#write .md-fences .CodeMirror-lines {
+    font-size: 0.86rem;
+    line-height: 1.7;
+}
+
+:is(.md-fences, .md-math-block, .md-htmlblock) .CodeMirror {
+    color: var(--ink);
+}
+
+:is(.md-fences, .md-math-block, .md-htmlblock) .CodeMirror-linenumber {
+    color: var(--ink-3) !important;
+    opacity: 0.75;
+}
+
+/* .cm-s-inner 让源码模式里的代码也用同一套颜色 */
+.cm-s-inner:is(.cm-comment, .cm-meta),
+:is(.md-fences, .md-math-block, .md-htmlblock, .cm-s-inner) :is(.cm-comment, .cm-meta) { color: var(--syn-comment) !important; }
+.cm-s-inner.cm-keyword,
+:is(.md-fences, .md-math-block, .md-htmlblock, .cm-s-inner) .cm-keyword { color: var(--syn-keyword) !important; }
+.cm-s-inner:is(.cm-builtin, .cm-variable-3, .cm-type),
+:is(.md-fences, .md-math-block, .md-htmlblock, .cm-s-inner) :is(.cm-builtin, .cm-variable-3, .cm-type) { color: var(--syn-type) !important; }
+.cm-s-inner:is(.cm-string, .cm-string-2),
+:is(.md-fences, .md-math-block, .md-htmlblock, .cm-s-inner) :is(.cm-string, .cm-string-2) { color: var(--syn-string) !important; }
+.cm-s-inner:is(.cm-number, .cm-atom),
+:is(.md-fences, .md-math-block, .md-htmlblock, .cm-s-inner) :is(.cm-number, .cm-atom) { color: var(--syn-number) !important; }
+.cm-s-inner.cm-def,
+:is(.md-fences, .md-math-block, .md-htmlblock, .cm-s-inner) .cm-def { color: var(--syn-def) !important; }
+.cm-s-inner:is(.cm-tag, .cm-attribute, .cm-property, .cm-qualifier, .cm-link),
+:is(.md-fences, .md-math-block, .md-htmlblock, .cm-s-inner) :is(.cm-tag, .cm-attribute, .cm-property, .cm-qualifier, .cm-link) { color: var(--syn-prop) !important; }
+.cm-s-inner.cm-positive,
+:is(.md-fences, .cm-s-inner) .cm-positive { color: var(--hue-tip) !important; }
+.cm-s-inner.cm-negative,
+:is(.md-fences, .cm-s-inner) .cm-negative { color: var(--hue-caution) !important; }
+.cm-s-inner.cm-variable-2,
+:is(.md-fences, .md-math-block, .md-htmlblock, .cm-s-inner) .cm-variable-2 { color: var(--syn-self) !important; }
+.cm-s-inner.cm-variable,
+:is(.md-fences, .md-math-block, .md-htmlblock, .cm-s-inner) .cm-variable { color: var(--ink) !important; }
+.cm-s-inner:is(.cm-operator, .cm-bracket),
+:is(.md-fences, .md-math-block, .md-htmlblock, .cm-s-inner) :is(.cm-operator, .cm-bracket) { color: var(--ink-2) !important; }
+
+/* 选区统一用品牌色的淡底 */
+.CodeMirror-selected,
+.CodeMirror-selectedtext,
+.md-fences :is(.CodeMirror-selected, .CodeMirror-selectedtext),
+.md-fences .CodeMirror-focused .CodeMirror-selected,
+.md-math-block :is(.CodeMirror-selected, .CodeMirror-selectedtext),
+.md-math-block .md-rawblock-input::selection {
+    background-color: var(--sel) !important;
+}
+
+.CodeMirror div.CodeMirror-cursor {
+    border-left-color: var(--accent) !important;
+}
+
+kbd {
+    min-width: 1.7em;
+    height: 1.6em;
+    font-family: -apple-system, BlinkMacSystemFont, var(--font-sans);
+    font-size: 0.76em;
+    font-weight: 500;
+    color: var(--ink-2);
+    background: var(--kbd-bg);
+    border: 1px solid var(--line-strong);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    box-shadow: none;
+}
+
+
+/* ---------- 元信息、脚注、分割线、公式、图片 ---------- */
+
+#write pre.md-meta-block {
+    margin: 0 0.5rem 2.2rem 0.5rem !important;
+    padding: 0.95rem 1.15rem;
+    font-size: 0.8rem;
+    line-height: 1.75;
+    color: var(--ink-2);
+    background: var(--tint);
+    border: 0;
+    border-radius: var(--block-radius);
+    box-shadow: none;
+    text-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+#write pre.md-meta-block::before {
+    top: 1rem;
+    right: 1.15rem;
+    left: auto;
+    padding: 0;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    border: 0;
+}
+
+#write pre.md-meta-block::after {
+    display: none;
+}
+
+sup.md-footnote {
+    top: -0.5em;
+    padding: 0 0.12em !important;
+    font-size: 0.68em !important;
+    color: var(--accent-ink) !important;
+}
+
+.footnotes-area,
+.md-def-footnote {
+    color: var(--ink-2);
+}
+
+#write hr {
+    margin: 2.4rem 0.5rem;
+    border-color: var(--line-strong);
+}
+
+#write .footnotes-area hr {
+    margin: 2.4rem 0.5rem 1rem 0.5rem;
+    border-color: var(--line);
+}
+
+#write .footnote-line {
+    padding: 0 0.5rem;
+    font-size: 0.86rem;
+}
+
+#write p > .md-image:only-child img,
+#write p > img:only-child {
+    border-radius: 8px;
+}
+
+body:not(.ty-on-copy) #write .md-inline-math script {
+    color: var(--icode-ink);
+    background: var(--icode-bg);
+}
+
+.md-math-block,
+.md-inline-math {
+    --select-text-bg-color: var(--sel);
+    --select-text-font-color: inherit;
+}
+
+.md-math-block .code-tooltip {
+    background: var(--sheet-solid);
+    border-top: 1px solid var(--line);
+    box-shadow: none;
+}
+
+
+/* ---------- 目录 [TOC] ---------- */
+
+.md-toc-content::before {
+    border-left-color: var(--line);
+}
+
+.md-toc-content .md-toc-item::before {
+    background: var(--line-strong);
+}
+
+.md-toc-content :is(.md-toc-h1, .md-toc-item:hover)::before {
+    background: var(--accent);
+}
+
+.md-toc-content .md-toc-item:hover {
+    background: var(--tint);
+}
+
+#write a.md-toc-inner {
+    color: var(--ink-2);
+    text-decoration: none;
+}
+
+#write .md-toc-h1 a.md-toc-inner {
+    font-size: 1rem;
+    font-weight: var(--h3-weight);
+    color: var(--ink-strong) !important;
+}
+
+
+/* ---------- 侧边栏 ---------- */
+
+#typora-sidebar {
+    background: var(--side-bg) !important;
+    border: 1px solid var(--side-line) !important;
+    border-radius: var(--side-radius) !important;
+    box-shadow: var(--side-shadow) !important;
+}
+
+:is(.mac-os, .mac-seamless-mode) #typora-sidebar {
+    margin: calc(var(--title-bar-height, 28px) + var(--side-gap)) 0 0 var(--side-gap) !important;
+    padding: 2px 0 0 0;
+    width: calc(var(--sidebar-width) - var(--side-gap)) !important;
+    height: calc(100% - var(--title-bar-height, 28px) - var(--side-gap) * 2) !important;
+}
+
+.mac-os:not(.mac-seamless-mode) #typora-sidebar {
+    margin-top: var(--side-gap) !important;
+    height: calc(100% - var(--side-gap) * 2) !important;
+}
+
+#typora-sidebar #sidebar-loading-template,
+#typora-sidebar #sidebar-loading-template .sidebar-loading {
+    background: var(--sheet-solid) !important;
+}
+
+.sidebar-tabs {
+    border-bottom: 0 !important;
+}
+
+.sidebar-tab {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+}
+
+.sidebar-tab-btn {
+    color: var(--ink-3);
+}
+
+.sidebar-tab-btn:hover {
+    color: var(--ink-strong);
+}
+
+:is(.mac-os, .mac-seamless-mode) #typora-sidebar .sidebar-content {
+    top: 0 !important;
+}
+
+/* Typora 让内层继承外层背景，半透明的玻璃会叠成两层 */
+#typora-sidebar :is(.sidebar-content, .sidebar-tabs, .sidebar-footer, #file-library-search, #file-library-search-panel) {
+    background: transparent;
+}
+
+/* 根目录名：安静的小标题，不再用大号强调色 */
+#file-library-tree > .file-tree-node.file-node-root > .file-node-content {
+    padding: 4px 16px 10px 8px;
+    font-family: var(--font-head);
+    font-size: 19px;
+    font-weight: var(--h3-weight);
+    line-height: 26px;
+    color: var(--ink-strong);
+}
+
+/* 每行 30px，行间留 2px；弹性布局让图标和文字对齐，长文件名换行时也不散 */
+.file-tree-node:not(.file-node-root) > .file-node-content {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 2px;
+    padding: 4px 18px 4px 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+}
+
+.file-tree-node:not(.file-node-root) > .file-node-content > .file-node-icon {
+    flex: none;
+    line-height: 22px;
+}
+
+#file-library-tree .file-library-file-node > .file-node-content .file-node-icon {
+    height: 22px;
+}
+
+.file-node-content > .file-tree-rename-div {
+    flex: 1;
+    min-width: 0;
+}
+
+.file-tree-node:not(.file-node-root) > .file-node-content:hover {
+    color: var(--ink-strong);
+}
+
+.file-tree-node.file-node-expanded:not(.file-node-root):not(.active) > .file-node-content > .file-node-title {
+    color: var(--ink) !important;
+    font-weight: 500;
+}
+
+/* 当前文件：整行一块底，不再是两层错位 */
+.file-tree-node > .file-node-background {
+    left: 8px;
+    width: calc(100% - 16px);
+    height: 30px;
+    border: 0 !important;
+    border-radius: var(--row-radius) !important;
+}
+
+.file-tree-node.active > .file-node-background {
+    background: var(--side-active) !important;
+    box-shadow: var(--side-active-shadow) !important;
+}
+
+/* 文件名换成两行时，底色跟着变高 */
+@supports (height: anchor-size(height)) {
+    .file-tree-node.active > .file-node-content {
+        anchor-name: --active-row;
+    }
+
+    .file-tree-node.active > .file-node-background {
+        position-anchor: --active-row;
+        height: anchor-size(height, 30px);
+    }
+}
+
+.file-library-node.file-library-file-node.active > .file-node-content {
+    background: transparent;
+}
+
+.file-library-node.file-tree-node.file-library-file-node.active > .file-node-content .file-node-title {
+    color: var(--side-active-ink) !important;
+    font-weight: 500 !important;
+}
+
+/* 文件夹图标按层级由品牌色淡到灰 */
+#file-library-tree > .file-tree-node.file-node-root .file-tree-node > .file-node-content > .file-node-icon.fa-folder::before {
+    color: var(--accent) !important;
+}
+
+#file-library-tree > .file-tree-node.file-node-root > .file-node-children > .file-tree-node > .file-node-children .file-tree-node > .file-node-content > .file-node-icon.fa-folder::before {
+    color: color-mix(in srgb, var(--accent) 62%, var(--ink-3)) !important;
+}
+
+#file-library-tree > .file-tree-node.file-node-root > .file-node-children > .file-tree-node > .file-node-children > .file-tree-node > .file-node-children .file-tree-node > .file-node-content > .file-node-icon.fa-folder::before {
+    color: var(--ink-3) !important;
+}
+
+/* 文件圆点平时是灰的，只有当前文件用品牌色 */
+#file-library-tree .file-library-file-node > .file-node-content .file-node-icon::after {
+    width: 5px;
+    height: 5px;
+    background: var(--ink-3);
+    opacity: 0.55;
+}
+
+#file-library-tree .file-library-file-node.active > .file-node-content .file-node-icon::after {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    opacity: 1;
+}
+
+/* 当前文件所在的文件夹：原来的 ⮘ 在 macOS 上没有字形，换成一个圆点 */
+#file-library-tree .file-tree-node:not(.file-node-root):not(.file-library-file-node):has(.file-library-file-node.active) > .file-node-content > .file-node-title::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    margin-left: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    top: -1px;
+}
+
+/* 文件列表：和文件树用同一种圆角选中块，靠留白分组，不画分隔线 */
+#typora-sidebar .file-list-item:not(#sidebar-loading-template) {
+    margin: 0 8px 2px;
+    padding: 9px 10px 10px 14px;
+    border-bottom: 0;
+    border-radius: 8px;
+    opacity: 1;
+}
+
+#typora-sidebar .file-list-item:hover {
+    background: var(--tint);
+}
+
+#typora-sidebar .file-list-item.active {
+    color: var(--side-active-ink) !important;
+    background: var(--side-active) !important;
+    box-shadow: none;
+}
+
+#typora-sidebar .file-list-item .file-list-item-file-name {
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+#typora-sidebar :is(.file-list-item-summary, .file-list-item-parent-loc, .file-list-item-time) {
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--ink-3);
+    opacity: 1;
+}
+
+#typora-sidebar .file-list-item-summary {
+    height: 36px;
+    line-height: 18px;
+    color: var(--ink-2);
+}
+
+#typora-sidebar :is(.file-list-item-parent-loc, .file-list-item-time) {
+    font-size: 11.5px;
+}
+
+/* 侧栏搜索：Mac 版把输入框放在顶栏返回箭头的右边 */
+#typora-sidebar.ty-on-search #file-library-search {
+    padding-top: 0;
+    border-radius: 0;
+}
+
+/* 输入框挪走后这里只剩空容器，别让它把文件树和大纲往右挤 50px */
+:is(.mac-os, .mac-seamless-mode) #typora-sidebar:not(.ty-on-search) #file-library-search {
+    flex: 0 0 0 !important;
+    width: 0;
+    height: 0;
+}
+
+#typora-sidebar #ty-sidebar-search-tabs {
+    align-items: center;
+}
+
+#typora-sidebar #file-library-search-input,
+#typora-sidebar #file-library-search-input:focus {
+    height: 28px;
+    margin: 0 10px 0 0;
+    padding: 0 76px 0 10px;
+    font-size: 13px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+}
+
+#typora-sidebar #file-library-search-input:focus {
+    border-color: var(--accent);
+}
+
+#typora-sidebar.ty-show-outline-filter #file-library-search-input {
+    padding-right: 10px;
+}
+
+/* 搜索结果 */
+#typora-sidebar .ty-search-item-line {
+    margin: 0 8px 1px;
+    padding: 3px 8px 3px 20px;
+    font-family: inherit;
+    font-size: 12.5px;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    border-radius: 6px;
+}
+
+#typora-sidebar .ty-search-item-line:hover {
+    background: var(--tint);
+}
+
+#typora-sidebar .ty-search-item-line.active {
+    color: var(--side-active-ink);
+    background: var(--side-active);
+}
+
+#typora-sidebar .file-list-item-count {
+    min-width: 19px;
+    margin: 0 14px 0 0;
+    padding: 0 6px;
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
+    color: var(--ink-3);
+    background: var(--tint-2);
+    border-radius: 99px;
+}
+
+/* 大纲：连线退成发丝灰，颜色只留给当前位置 */
+.outline-content {
+    padding: 6px 14px 14px 20px;
+    color: var(--ink-2);
+}
+
+.outline-content li .outline-label {
+    font-size: 13.5px !important;
+}
+
+#typora-sidebar .outline-content .outline-item::before,
+#typora-sidebar .outline-content .outline-item::after,
+#typora-sidebar .outline-content .outline-children::before {
+    border-color: var(--side-tree);
+}
+
+.outline-item > .outline-expander:before {
+    color: var(--ink-3);
+}
+
+.outline-content > li > .outline-item > .outline-label {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+#typora-sidebar .outline-item:hover > .outline-label {
+    color: var(--ink-strong) !important;
+}
+
+#typora-sidebar :is(.outline-item-active > .outline-item > .outline-label, .ty-outline-hit) {
+    color: var(--accent-ink) !important;
+    font-weight: 500;
+}
+
+
+/* ---------- 浮层：菜单、提示、查找 ---------- */
+
+#context-menu,
+.dropdown-menu,
+#typora-quick-open,
+.auto-suggest-container {
+    color: var(--ink);
+    background: var(--pop) !important;
+    border: 1px solid var(--pop-line);
+    border-radius: 12px;
+    box-shadow: var(--pop-shadow);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+    backdrop-filter: blur(28px) saturate(170%);
+}
+
+.context-menu.dropdown-menu > li {
+    padding: 0 6px;
+}
+
+.context-menu.dropdown-menu > li > a {
+    color: var(--ink);
+    border-radius: 7px;
+}
+
+.context-menu.dropdown-menu > .active > a,
+.context-menu.dropdown-menu > li > a:hover,
+.menu-style-btn.active {
+    color: var(--ink-strong) !important;
+    background: var(--accent-soft) !important;
+}
+
+.ty-tooltip {
+    color: var(--ink) !important;
+    background: var(--pop) !important;
+    border: 1px solid var(--pop-line) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    backdrop-filter: blur(20px) saturate(170%);
+}
+
+.code-tooltip.md-hover-tip {
+    color: var(--ink) !important;
+    background: var(--sheet-solid) !important;
+    border: 1px solid var(--pop-line) !important;
+    box-shadow: var(--pop-shadow) !important;
+}
+
+#md-searchpanel {
+    color: var(--ink);
+    background: var(--sheet-solid);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.35) !important;
+}
+
+#md-searchpanel input {
+    color: var(--ink);
+    background: var(--tint);
+    border-color: var(--line);
+    border-radius: 6px;
+}
+
+:is(.code-tooltip .ty-input, input, .form-control):focus {
+    border-color: var(--accent);
+}
+
+
+/* ---------- 源码模式 ---------- */
+
+/* 默认会继承外框色；源码的文字颜色按纸面设计，所以底色也用纸面 */
+#typora-source {
+    background: var(--sheet-solid);
+}
+
+.typora-sourceview-on .CodeMirror-lines {
+    color: var(--ink) !important;
+    line-height: 1.7;
+}
+
+.typora-sourceview-on .CodeMirror-activeline-background {
+    background: var(--tint) !important;
+}
+
+.cm-s-typora-default :is(.cm-header, .cm-property, .cm-link) {
+    color: var(--accent-ink);
+    text-decoration-color: var(--link-line);
+}
+
+.cm-s-typora-default .cm-strong:not(.cm-header) {
+    color: var(--ink-strong);
+}
+
+.cm-s-typora-default :is(.cm-string, .cm-url, .cm-quote, .cm-hr, .cm-number, .cm-atom) {
+    color: var(--ink-2);
+}
+
+.cm-s-typora-default .cm-tag {
+    color: var(--syn-prop);
+}
+
+.cm-s-typora-default :is(.cm-code, .cm-comment) {
+    font-family: var(--font-mono);
+    color: var(--icode-ink);
+}
+
+
+/* ---------- 专注模式：其他段落退到最弱的文字色，仍然看得清 ---------- */
+
+.on-focus-mode #write .md-end-block:not(.md-focus):not(.md-focus-container) * {
+    color: var(--ink-3);
+    opacity: 1;
+}
+
+.on-focus-mode #write .md-end-block:not(.md-focus):not(.md-focus-container) mark {
+    background: var(--tint-2) !important;
+}
+
+.on-focus-mode #write .md-end-block:not(.md-focus) :is(img, svg),
+.on-focus-mode #write .md-task-list-item:not(.md-focus-container) > input {
+    opacity: 0.4;
+}
+
+
+/* ---------- 打印 / 导出 PDF ---------- */
+
+@media print {
+    /* 让代码块、提示框的底色和深色主题的页面底色都能印出来 */
+    html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    html,
+    body {
+        background: var(--sheet-solid) !important;
+    }
+
+    content,
+    #write {
+        background: transparent !important;
+    }
+
+    #write {
+        margin: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    mark,
+    #write mark,
+    .write mark,
+    .typora-export mark,
+    span[md-inline="highlight"] mark,
+    .md-pair-s mark {
+        color: var(--mark-ink) !important;
+        background: var(--mark) !important;
+        text-decoration: none !important;
+    }
+
+    u,
+    #write u,
+    .write u,
+    .typora-export u,
+    span[md-inline="underline"] u {
+        text-decoration: underline solid var(--accent) !important;
+        text-decoration-color: var(--accent) !important;
+    }
+
+    /* 提示框尽量不被分页切成两半 */
+    #write .md-alert {
+        break-inside: avoid;
+    }
+
+    #write :is(th, td),
+    .write :is(th, td) {
+        padding: var(--cell-top, var(--cell-y)) var(--cell-r) var(--cell-bottom, var(--cell-y)) var(--cell-l) !important;
+    }
+}
+
+/* 英文衬线天生偏重，思源宋体的 400 放在旁边显得细。给它一个从 460 起步的字重区间，
+   常规字重会自动取 460，中英文浓淡一致；只影响这一款字体，不影响悬浮控制器里切换的其他字体 */
+@font-face {
+    font-family: "Noto Serif SC Text";
+    src: url("./claude-fonts/NotoSerifSC-VariableFont_wght.ttf") format("truetype");
+    font-weight: 460 900;
+    font-style: normal;
+    font-display: swap;
+}
+/* ---------- Claude 的细节：衬线标题用常规字重，分割线中间一枚陶土色星芒 ---------- */
+
+/* Anthropic Serif 只有 400 一个字重，写 600 以上会被系统硬描粗；500 时英文保持原形，中文用思源宋体的中等字重 */
+#write :is(h1, h2, h3, h4, h5, h6) {
+    font-synthesis: none;
+}
+
+#write .md-hr hr {
+    height: 16px;
+    margin: 2.2rem 0.5rem;
+    border: 0;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23d97757' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M12 3.2v5.6M12 15.2v5.6M3.2 12h5.6M15.2 12h5.6M5.8 5.8l3.9 3.9M14.3 14.3l3.9 3.9M18.2 5.8l-3.9 3.9M9.7 14.3l-3.9 3.9'/%3E%3C/svg%3E") center / 16px 16px no-repeat,
+        linear-gradient(var(--line-strong), var(--line-strong)) left center / calc(50% - 22px) 1px no-repeat,
+        linear-gradient(var(--line-strong), var(--line-strong)) right center / calc(50% - 22px) 1px no-repeat;
+}
+
+/* 引用用楷体，这是中文书的老规矩。在悬浮控制器里换了别的字体时，引用跟着一起换 */
+#write blockquote :is(p, li) {
+    font-family: "Anthropic Serif Web Text", "FZDocKai", "Kaiti SC", "STKaiti", "Noto Serif SC Text", "Noto Serif SC", serif;
+    font-size: 1.08rem;
+}
+
+/* 楷体没有粗体字形，硬描粗会糊成一团；加粗的字换成宋体 */
+#write blockquote :is(p, li) strong {
+    font-family: var(--font-serif);
+    font-size: 0.94em;
+}
+
+head:has(#claude-font-override:not(:empty)) ~ body #write blockquote :is(p, li, strong) {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+/* 表格是三线表：上下两条粗线，表头下一条细线，行与行之间只靠留白 */
+#write table {
+    --rule: rgba(46, 40, 28, 0.82);
+    border-top: 1.5px solid var(--rule);
+    border-bottom: 1.5px solid var(--rule);
+}
+
+#write th {
+    --cell-top: 0.55rem;
+    --cell-bottom: 0.5rem;
+    font-size: 0.92rem;
+    color: var(--ink-strong);
+    border-bottom: 1px solid var(--line-strong) !important;
+}
+
+#write tbody tr:first-child td {
+    --cell-top: 0.68rem;
+}
+
+#write tbody tr:last-child td {
+    --cell-bottom: 0.74rem;
+}
+
+#write :is(th, td):last-child {
+    --cell-r: 0.5rem;
+}
+
+/* ---------- 代码框：照 Claude 桌面版 ----------
+   比纸面亮一点的小卡片，一条发丝细边，左上角一行小字写语言名，下面就是代码；行号只是淡淡一列，不画分隔线。
+   尺寸和语法配色都取自桌面版：字号 14px、行高 1.625、四周留 14px、圆角 8px */
+:root {
+    --code-ink: #14181f;
+    --code-punct: #2b303b;
+    --code-num: #a5a49a;
+}
+
+#write .md-fences {
+    --pad: 14px;
+    --head: calc(var(--pad) * 2 + 17px); /* 语言名一行高 17px，上下各留 14px */
+    color: var(--code-ink);
+    border: 0.5px solid var(--code-line);
+    border-radius: 8px;
+}
+
+/* 左右不留内边距，长代码横向滚动时能一直走到卡片边上；留白放在代码自己身上 */
+#write .md-fences:not(.md-fences-advanced) {
+    padding: var(--head) 0 var(--pad) 0;
+}
+
+/* 没写语言的代码框不空出标题那一行 */
+#write .md-fences:not(.md-fences-advanced):is([lang=""], :not([lang])) {
+    --head: var(--pad);
+}
+
+#write .md-fences .CodeMirror-lines,
+#write .md-fences.mock-cm {
+    font-size: 0.875rem;
+    line-height: 1.625;
+}
+
+#write .md-fences .CodeMirror {
+    color: var(--code-ink);
+}
+
+#write .md-fences:not(.md-fences-with-lineno) .CodeMirror-lines {
+    padding-left: var(--pad);
+}
+
+/* 编辑器会把这一项内联写成 0，所以要加 !important */
+#write .md-fences:not(.md-fences-advanced) .CodeMirror-sizer {
+    padding-right: var(--pad) !important;
+}
+
+#write .md-fences.md-fences .CodeMirror-gutters.CodeMirror-gutters {
+    padding-left: 12px;
+    padding-right: 16px;
+}
+
+:is(.md-fences, .md-math-block, .md-htmlblock) .CodeMirror-linenumber {
+    color: var(--code-num) !important;
+    opacity: 1;
+}
+
+#write .md-fences.mock-cm:not(.md-fences-advanced) {
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+}
+
+#write .md-fences.mock-cm.md-fences-with-lineno:not(.md-fences-advanced) {
+    padding-left: 47px;
+}
+
+/* 横向滚动条一直占着底部留白里的 8px：有没有超长的行，代码框底部都一样高（4 + 8 + 2 = 14px） */
+@media screen {
+    #write .md-fences:not(.md-fences-advanced):not(.mock-cm) {
+        padding-bottom: 2px;
+    }
+
+    #write .md-fences:not(.md-fences-advanced) .CodeMirror-lines {
+        padding-bottom: 4px;
+    }
+
+    #write .md-fences:not(.md-fences-advanced) .CodeMirror-scroll {
+        overflow-x: scroll;
+    }
+
+    #write .md-fences:not(.md-fences-advanced) .CodeMirror-wrap .CodeMirror-scroll {
+        overflow-x: hidden;
+        padding-bottom: 8px;
+    }
+}
+
+#write .md-fences[lang]:not([lang=""])::before,
+#write .md-fences .code-tooltip,
+#write .md-fences .code-tooltip.md-tooltip-remove {
+    padding: var(--pad) 0 0 var(--pad) !important;
+}
+
+#write .md-fences[lang]:not([lang=""])::before,
+#write .md-fences .code-tooltip .ty-input.ty-cm-lang-input {
+    color: var(--ink-2) !important;
+    font-weight: 400 !important;
+}
+
+/* 没写语言时，点进去才在右下角外面挂出语言输入框（Typora 原本的位置），代码不会被挤动 */
+#write .md-fences:not(.md-fences-advanced):is([lang=""], :not([lang])) .code-tooltip.md-tooltip-remove {
+    top: auto !important;
+    left: auto !important;
+    right: 0 !important;
+    bottom: -32px !important;
+    padding: 4px 10px !important;
+    background: var(--sheet-solid) !important;
+    border: 0.5px solid var(--code-line) !important;
+    border-radius: 7px;
+    box-shadow: var(--pop-shadow) !important;
+    z-index: 20;
+}
+
+#write .md-fences.md-focus:is([lang=""], :not([lang])) .code-tooltip {
+    opacity: 1 !important;
+}
+
+/* 编辑器给词分的类比桌面版粗，下面按语言补上差别，让同样的词得到同样的颜色 */
+.cm-s-inner:is(.cm-variable, .cm-variable-2, .cm-property, .cm-operator),
+:is(.md-fences, .md-math-block, .md-htmlblock, .cm-s-inner) :is(.cm-variable, .cm-variable-2, .cm-property, .cm-operator) { color: var(--code-ink) !important; }
+.cm-s-inner.cm-bracket,
+:is(.md-fences, .md-math-block, .md-htmlblock, .cm-s-inner) .cm-bracket { color: var(--code-punct) !important; }
+.cm-s-inner.cm-builtin,
+:is(.md-fences, .md-math-block, .md-htmlblock, .cm-s-inner) .cm-builtin { color: var(--syn-def) !important; }
+.cm-s-inner.cm-link,
+:is(.md-fences, .md-math-block, .md-htmlblock, .cm-s-inner) .cm-link { color: var(--syn-number) !important; }
+.cm-s-inner.cm-positive,
+:is(.md-fences, .cm-s-inner) .cm-positive { color: var(--syn-string) !important; }
+.cm-s-inner.cm-negative,
+:is(.md-fences, .cm-s-inner) .cm-negative { color: var(--syn-prop) !important; }
+
+/* self、预处理指令、Java 注解算关键字；Python 装饰器算函数；JS 的 ... 只是标点 */
+.md-fences:is([lang="python"], [lang="py"], [lang="swift"]) .cm-variable-2,
+.md-fences:is([lang="c"], [lang="cpp"], [lang="c++"], [lang="objc"], [lang="objective-c"], [lang="csharp"], [lang="cs"], [lang="java"], [lang="kotlin"]) .cm-meta { color: var(--syn-keyword) !important; }
+.md-fences:is([lang="python"], [lang="py"]) .cm-meta { color: var(--syn-def) !important; }
+.md-fences:is([lang="js"], [lang="jsx"], [lang="javascript"], [lang="ts"], [lang="tsx"], [lang="typescript"]) .cm-meta { color: var(--code-ink) !important; }
+
+/* 配置和样式文件里的键名 */
+.md-fences:is([lang="json"], [lang="json5"], [lang="jsonc"], [lang="toml"], [lang="css"], [lang="scss"], [lang="less"]) .cm-property,
+.md-fences:is([lang="yaml"], [lang="yml"]) .cm-atom,
+.md-fences:is([lang="ini"], [lang="properties"], [lang="env"]) .cm-def { color: var(--syn-prop) !important; }
+
+/* 命令行：$变量是变量色，-参数跟字符串同色 */
+.md-fences:is([lang="bash"], [lang="sh"], [lang="shell"], [lang="zsh"], [lang="console"]) .cm-def,
+.md-fences:is([lang="php"], [lang="ruby"], [lang="rb"], [lang="perl"], [lang="powershell"]) .cm-variable-2 { color: var(--syn-type) !important; }
+.md-fences:is([lang="bash"], [lang="sh"], [lang="shell"], [lang="zsh"], [lang="console"]) .cm-attribute { color: var(--syn-string) !important; }
+.md-fences:is([lang="sql"], [lang="mysql"], [lang="pgsql"]) .cm-builtin { color: var(--syn-keyword) !important; }
+.md-fences:is([lang="markdown"], [lang="md"]) :is(.cm-variable-3, .cm-keyword) { color: var(--code-ink) !important; }
+
+/* 提示框像书里的旁注：标签挂在左边，正文在右边，上下各一条细线，不铺底色 */
+#write .md-alert {
+    position: relative;
+    margin: 1.4rem 0.5rem;
+    padding: 0.75rem 0.25rem 0.85rem 6.6rem;
+    background: none !important;
+    border: solid color-mix(in srgb, var(--alert-accent) 42%, transparent);
+    border-width: 1px 0;
+    border-radius: 0;
+}
+
+#write .md-alert + .md-alert {
+    margin-top: calc(-1.4rem - 1px);
+}
+
+#write .md-alert-text {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.25rem;
+    width: 6.2rem;
+    margin: 0;
+    flex-wrap: wrap;
+    line-height: 1.68rem;
+}
+
+/* 窗口很窄时放不下两栏，标签回到正文上方 */
+@media screen and (max-width: 680px) {
+    #write .md-alert {
+        padding-left: 0.25rem;
+    }
+
+    #write .md-alert-text {
+        position: static;
+        width: auto;
+    }
+}
+
+/* 等宽字体同样只有一个字重，源码里的标题靠颜色区分，不描粗 */
+.cm-s-typora-default :is(.cm-header, .cm-strong) {
+    font-weight: 400;
+}
+
+/* 导出 PDF 时，渐变里的透明部分会变成黑块。高亮改用一条粗下划线画，分割线改用不透明色，看起来和屏幕上一样 */
+@media print {
+    mark,
+    #write mark,
+    .write mark,
+    .typora-export mark,
+    span[md-inline="highlight"] mark,
+    .md-pair-s mark {
+        background: none !important;
+        text-decoration: underline solid rgba(236, 178, 92, 0.5) !important;
+        text-decoration-color: rgba(236, 178, 92, 0.5) !important;
+        text-decoration-thickness: 0.44em !important;
+        text-underline-offset: -0.2em !important;
+        -webkit-text-decoration-skip: none;
+        text-decoration-skip-ink: none !important;
+    }
+
+    #write .md-hr hr {
+        --line-strong: #cfc8ba;
+    }
+}
+
+
+/* ---------- 右下角悬浮控制器的配色 ---------- */
+
+#claude-width-ctrl:not([data-mode="dark"]),
+#claude-block-bar:not([data-mode="dark"]),
+#claude-lightbox:not([data-mode="dark"]) {
+    --cws-serif: var(--font-head);
+    --cws-sans: var(--font-sans);
+    --cws-mono: var(--font-mono);
+    --cws-surface: var(--pop);
+    --cws-surface-alpha: var(--pop);
+    --cws-well: var(--tint);
+    --cws-well-deep: color-mix(in srgb, var(--ink-strong) 5%, transparent);
+    --cws-well-border: var(--line);
+    --cws-pill-active: #ffffff;
+    --cws-fg: var(--ink-strong);
+    --cws-muted: var(--ink-2);
+    --cws-subtle: var(--ink-3);
+    --cws-border: var(--line);
+    --cws-border-strong: var(--line-strong);
+    --cws-clay: var(--accent);
+    --cws-clay-soft: var(--accent-soft);
+    --cws-clay-border: color-mix(in srgb, var(--accent) 38%, transparent);
+    --cws-track: var(--line-strong);
+    --cws-thumb-bg: #ffffff;
+    --cws-shadow-pill: var(--pop-shadow);
+    --cws-shadow-card: var(--pop-shadow);
+    --cws-shadow-seg: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 0.5px var(--line);
+}
