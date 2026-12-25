@@ -4,13 +4,25 @@
 
 非官方作品，与上述公司没有关系。
 
-| | 浅色 | 深色 |
-| --- | --- | --- |
-| Claude | ![Claude 浅色](docs/claude.jpg) | ![Claude 深色](docs/claude-dark.jpg) |
-| Codex | ![Codex 浅色](docs/codex.jpg) | ![Codex 深色](docs/codex-dark.jpg) |
-| Kimi | ![Kimi 浅色](docs/kimi.jpg) | ![Kimi 深色](docs/kimi-dark.jpg) |
-| Gemini | ![Gemini 浅色](docs/gemini.jpg) | ![Gemini 深色](docs/gemini-dark.jpg) |
-| Apple | ![Apple 浅色](docs/apple.jpg) | ![Apple 深色](docs/apple-dark.jpg) |
+**Claude**
+
+<img src="docs/claude.jpg" width="49%" alt="Claude 浅色"> <img src="docs/claude-dark.jpg" width="49%" alt="Claude 深色">
+
+**Codex**
+
+<img src="docs/codex.jpg" width="49%" alt="Codex 浅色"> <img src="docs/codex-dark.jpg" width="49%" alt="Codex 深色">
+
+**Kimi**
+
+<img src="docs/kimi.jpg" width="49%" alt="Kimi 浅色"> <img src="docs/kimi-dark.jpg" width="49%" alt="Kimi 深色">
+
+**Gemini**
+
+<img src="docs/gemini.jpg" width="49%" alt="Gemini 浅色"> <img src="docs/gemini-dark.jpg" width="49%" alt="Gemini 深色">
+
+**Apple**
+
+<img src="docs/apple.jpg" width="49%" alt="Apple 浅色"> <img src="docs/apple-dark.jpg" width="49%" alt="Apple 深色">
 
 ## 安装主题
 
